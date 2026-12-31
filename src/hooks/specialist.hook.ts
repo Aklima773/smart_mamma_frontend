@@ -1,7 +1,14 @@
-import { useMutation, useQuery, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
-import { applyAsSpecialist, approveSpecialist, getAllSpecialist, verifySpecialistAccount } from "@/api";
-import { SpecialistParams } from "@/types";
 
+
+
+import { applyAsSpecialist, approveSpecialist, getAllPublicSpecialists, getAllSpecialists, getPublicSpecialistProfile, getTodayScheduleBySpecialist, verifySpecialistAccount } from "@/api";
+import { PublicSpecialistParams, SpecialistParams } from "@/types";
+import {
+  useMutation,
+  useQuery,
+  useQueryClient,
+  useSuspenseQuery,
+} from "@tanstack/react-query";
 
 export function useApplyAsSpecialist() {
   return useMutation({
@@ -18,37 +25,57 @@ export function useVerifySpecialistAccount() {
 export function useGetAllSpecialist(params: SpecialistParams) {
   return useQuery({
     queryKey: ["specialist", params],
-    queryFn: () => getAllSpecialist(params),
+    queryFn: () => getAllSpecialists(params),
   });
 }
 
+export function useGetAllPublicSpecialists(params: PublicSpecialistParams) {
+  return useQuery({
+    queryKey: ["specialist", "public", params],
+    queryFn: () => getAllPublicSpecialists(params),
+  });
+}
+
+export function useSuspenseGetPublicSpecialist(params: PublicSpecialistParams) {
+  return useSuspenseQuery({
+    queryKey: ["specialist", "public", params],
+    queryFn: () => getAllPublicSpecialists(params),
+  });
+}
+
+export function usePublicSpecialistProfile(specialistId: string) {
+  return useQuery({
+    queryKey: ["specialist", "public", specialistId],
+    queryFn: () => getPublicSpecialistProfile(specialistId),
+    enabled: !!specialistId,
+  });
+}
 
 export function useSuspenseGetAllSpecialist(params: SpecialistParams) {
   return useSuspenseQuery({
     queryKey: ["specialist", params],
-    queryFn: () => getAllSpecialist(params),
+    queryFn: () => getAllSpecialists(params),
   });
 }
 
-// export function useApproveSpecialist(params: SpecialistParams) {
-//   return useMutation({
-//     mutationFn: approveSpecialist,
-//   });
-// }
-
 export function useApproveSpecialist() {
   const queryClient = useQueryClient();
+
   return useMutation({
     mutationFn: approveSpecialist,
-
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({
-        queryKey: ["specialist"],
-      });
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["specialist"] });
     },
+  });
+}
 
-    onError: (error) => {
-      console.error("Specialist approval failed:", error);
-    },
+export function useGetTodayScheduleBySpecialist(params: {
+  specialistId?: string;
+  page?: number;
+  limit?: number;
+}) {
+  return useQuery({
+    queryKey: ["schedule", params],
+    queryFn: () => getTodayScheduleBySpecialist(params),
   });
 }
