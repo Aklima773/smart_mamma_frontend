@@ -4,7 +4,7 @@ import DashboardShell from "@/components/dashboard/dashboard-shell";
 
 export default function layout({ children }: { children: ReactNode }) {
   return (
-    <RoleGuard userRoles={["SPECIALIST"]}>
+    <RoleGuard roles={["SPECIALIST"]}>
       <DashboardShell role="SPECIALIST">{children}</DashboardShell>
     </RoleGuard>
   );

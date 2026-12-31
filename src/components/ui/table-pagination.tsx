@@ -37,9 +37,10 @@ const getButtonArray = (
 };
 
 interface Props {
-  totalPages: number;
+ 
   handlePageChange: Dispatch<SetStateAction<number>>;
   page: number;
+  totalPages: number;
 }
 
 export default function TablePagination({

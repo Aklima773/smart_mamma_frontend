@@ -1,4 +1,4 @@
-const prefix = "/api/schedule";
+const prefix = "/specialist";
 
 export const specialistRoutes = [
   {
@@ -10,7 +10,7 @@ export const specialistRoutes = [
       },
       {
         title: "Create Schedule",
-        url: `${prefix}/create-schedule`,
+        url: `${prefix}/schedules`,
       },
     ],
   },

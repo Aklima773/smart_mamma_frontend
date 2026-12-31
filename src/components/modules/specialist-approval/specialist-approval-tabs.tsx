@@ -2,7 +2,7 @@
 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
-import { Suspense, useState } from "react";
+import { ChangeEvent, ChangeEventHandler, Suspense, useState } from "react";
 
 
 import { Input } from "@/components/ui/input";
@@ -29,14 +29,17 @@ export default function SpecialistApprovalTabs() {
 
   const debounchSearch = useDebounce(searchInput);
 const [page, setPage] = useState(1);
-const [totalPages, setTotalPages] = useState(1);
-  // console.log({searchInput, debounchSearch})
 
+  // console.log({searchInput, debounchSearch})
+const handleSearch = (event: ChangeEvent<HTMLInputElement, HTMLInputElement>) =>{
+  setSearchInput(event.target.value);
+  setPage(1)
+}
   const queryParams: SpecialistParams = {
     page,
     limit: 10,
     ...(tab === "ALL" ? {} : { verificationStatus: tab }),
-    searchTerm : debounchSearch
+    ...(debounchSearch ? {searchTerm: debounchSearch} : {})
   };
 
   return (
@@ -44,7 +47,7 @@ const [totalPages, setTotalPages] = useState(1);
       <div className="flex justify-between my-5">
         <div>
           <Input
-          onChange={(e) => setSearchInput(e.target.value)}
+          onChange={(event) => handleSearch(event)}
            type="search"
           placeholder="Search by name or email" />
         </div>
@@ -62,15 +65,13 @@ const [totalPages, setTotalPages] = useState(1);
       <Suspense fallback={<SpecialistApprovalTableLoading />}>
         <SpecialistApprovalTable {...queryParams}
          handleReview={setSelectedId}
-          setTotalPages={setTotalPages}
+          page={page}
+            handlePageChange={setPage}
+          
           />
       </Suspense>
 
-      <TablePagination
-  page={page}
-  // totalPages={totalPages}
-  handlePageChange={setPage}
-/>
+ 
 
       <SpecialistReviewSheet
         selectedId={selectedId}

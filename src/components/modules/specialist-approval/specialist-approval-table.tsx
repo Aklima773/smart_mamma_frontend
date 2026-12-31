@@ -10,28 +10,37 @@ import { Button } from "@/components/ui/button";
 import { Dispatch, SetStateAction } from "react";
 import { Specialist, SpecialistParams } from "@/types";
 import { useApproveSpecialist, useSuspenseGetAllSpecialist } from "@/hooks";
+import TablePagination from "@/components/ui/table-pagination";
+
 
 interface Props extends SpecialistParams {
   handleReview: Dispatch<SetStateAction<string>>;
-  setTotalPages: (totalPages: number) => void;
+   page: number;
+  handlePageChange: Dispatch<SetStateAction<number>>;
+
 }
 
 export default function SpecialistApprovalTable({
-  
+   page,
+    handlePageChange,
   handleReview,
-  setTotalPages,
-  ...params
+ ...params
 }: Props) {
-  const { data } = useSuspenseGetAllSpecialist(params);
 
-  const specialists = data?.data;
+
   
+const { data } = useSuspenseGetAllSpecialist({
+  ...params,
+  page,
+});
+  const specialists = data?.data ?? [];
+  const totalPages = data?.meta?.totalPages ?? 0;
 
-  const { mutate: approveSpecialistMutation } = useApproveSpecialist();
 
 
 
   return (
+    <>
     <div className="border rounded-lg">
       <Table>
         <TableHeader>
@@ -80,5 +89,15 @@ export default function SpecialistApprovalTable({
         </TableBody>
       </Table>
     </div>
+
+<div className="my-5">
+       <TablePagination
+   page={page}
+        totalPages={data?.meta?.totalPages ?? 0}
+    handlePageChange={handlePageChange}
+  />
+</div>
+
+    </>
   );
 }
