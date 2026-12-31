@@ -87,7 +87,7 @@ function PublicSpecialistGrid({
             <CardFooter className="gap-2">
               <Button
                 className="flex-1"
-                render={<Link href={`/specialist/${specialist.id}`}>See Details</Link>}
+                render={<Link href={`/specialists/${specialist.id}`}>See Details</Link>}
                 nativeButton={false}
               >
                 See Details
