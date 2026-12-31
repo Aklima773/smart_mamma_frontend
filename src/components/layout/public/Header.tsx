@@ -12,6 +12,8 @@ export default function Header() {
   const routes = [
     { name: "Home", url: "/" },
     { name: "About us", url: "/about-us" },
+    { name: "Specialists", url: "/specialists" },
+    { name: "Apply As a Specialist", url: "/apply" },
   ];
 
   const dashboardRoute: Record<UserRole, string> = {
