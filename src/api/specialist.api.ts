@@ -58,7 +58,7 @@ export function getTodayScheduleBySpecialist(params: {
   page?: number;
   limit?: number;
 }) {
-  return apiClient<ApiResponse<Schedule[]>>("/api/v1/schedule/public/available-today", {
+  return apiClient<ApiResponse<Schedule[]>>("/api/schedule/todays-schedule", {
     params,
   });
 }

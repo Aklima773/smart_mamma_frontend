@@ -1,4 +1,4 @@
-const prefix = "/user";
+const prefix = "/dashboard";
 
 export const userRoutes = [
   {
@@ -10,7 +10,7 @@ export const userRoutes = [
       },
       {
         title: "Payment History",
-        url: `${prefix}`,
+        url: `${prefix}/my-appointments`,
       },
     ],
   },

@@ -20,7 +20,7 @@ export default function Header() {
     SUPER_ADMIN: "/admin",
     ADMIN: "/admin",
     SPECIALIST: "/specialist",
-    USER: "/user",
+    USER: "/dashboard",
     CONTENT_WRITER: "/content-writer",
   };
 

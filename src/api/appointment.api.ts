@@ -4,6 +4,7 @@ import type {
 } from "@/types";
 import { BookAppointmentPayload, BookAppointmentResponse } from "@/types/appointment.type";
 
+
 export function bookAppointment(payload: BookAppointmentPayload) {
   return apiClient<ApiResponse<BookAppointmentResponse>>(
     "/api/v1/appointment/book-appointment",

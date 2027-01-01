@@ -77,5 +77,6 @@ export function useGetTodayScheduleBySpecialist(params: {
   return useQuery({
     queryKey: ["schedule", params],
     queryFn: () => getTodayScheduleBySpecialist(params),
+    enabled: !!params.specialistId,
   });
 }

@@ -118,6 +118,7 @@ export default async function page({
           </p>
         </div>
         <SpecialistBooking specialistId={specialist.id} />
+        
       </div>
     </div>
   );

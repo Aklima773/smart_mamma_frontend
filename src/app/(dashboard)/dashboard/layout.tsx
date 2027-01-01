@@ -5,7 +5,7 @@ import { ReactNode } from "react";
 export default function layout({ children }: { children: ReactNode }) {
   return (
     <RoleGuard roles={["USER"]}>
-      <DashboardShell role={"USER"}>{children}</DashboardShell>
+      <DashboardShell role="USER">{children}</DashboardShell>
     </RoleGuard>
   );
 }

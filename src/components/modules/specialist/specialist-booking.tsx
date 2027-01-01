@@ -12,7 +12,9 @@ import {
 import { Skeleton } from "@/components/ui/skeleton";
 import { Spinner } from "@/components/ui/spinner";
 import { useGetMe, useGetTodayScheduleBySpecialist } from "@/hooks";
+
 import { useBookAppointment } from "@/hooks/appointment.hook";
+
 import { Schedule } from "@/types/schedule.type";
 
 
@@ -36,25 +38,28 @@ export default function SpecialistBooking({ specialistId }: { specialistId: stri
     null,
   );
 
+
+
   const schedules = data?.data ?? [];
 
-  const handleBooking = (schedule: Schedule) => {
-    if (!mePending && !me?.data) {
-      router.push("/login");
-      return;
-    }
+const handleBooking = (schedule: Schedule) => {
+  if (!mePending && !me?.data) {
+    router.push("/login");
+    return;
+  }
 
-    book(
-      { scheduleId: schedule.id },
-      {
-        onSuccess: (res) => {
-          console.log(res);
-
-          setConfirmation({ paymentUrl: res.data.paymentUrl, schedule });
-        },
+  book(
+    { scheduleId: schedule.id },
+    {
+      onSuccess: (res) => {
+        setConfirmation({
+          paymentUrl: res.data.paymentUrl,
+          schedule: schedule,
+        });
       },
-    );
-  };
+    },
+  );
+};
 
   if (isPending) {
     return (
