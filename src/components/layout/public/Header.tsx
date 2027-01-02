@@ -33,7 +33,7 @@ export default function Header() {
   const { mutate: logout } = useLogout();
   const queryClient = useQueryClient();
 
-  const userRole = data?.data?.role as UserRole | undefined;
+    const role: UserRole = !!data?.data && data?.data.role;
 
   const handleLogout = () => {
     logout(undefined, {
@@ -87,9 +87,9 @@ export default function Header() {
             </Link>
           ))}
 
-          {userRole && (
+          {role && (
             <Link
-              href={dashboardRoute[userRole]}
+              href={dashboardRoute[role]}
               className="whitespace-nowrap text-sm font-medium text-foreground/80 transition-colors hover:text-primary"
             >
               Dashboard
@@ -154,9 +154,9 @@ export default function Header() {
               </Link>
             ))}
 
-            {userRole && (
+            {role && (
               <Link
-                href={dashboardRoute[userRole]}
+                href={dashboardRoute[role]}
                 onClick={closeMenu}
                 className="border-b border-border py-3 text-sm font-medium text-foreground/80 hover:text-primary"
               >
